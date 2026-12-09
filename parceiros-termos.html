@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termos da rede de parceiros | Tuna</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Poppins',sans-serif;color:#262626;background:#fffaef;min-height:100vh;}
+  a{color:#037f8c;}
+  img{display:block;}
+  .top{display:flex;justify-content:center;padding:28px 22px 0;}
+  .top img{height:30px;width:auto;}
+  .shell{max-width:720px;margin:0 auto;padding:36px 22px 80px;}
+  .card{background:#fff;border:1px solid rgba(3,127,140,.14);border-radius:26px;padding:44px 38px;box-shadow:0 26px 60px -34px rgba(3,127,140,.35);}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#037f8c;margin-bottom:14px;}
+  h1{font-weight:300;font-size:clamp(1.7rem,4vw,2.2rem);line-height:1.2;margin:0 0 14px;color:#024059;}
+  .lead{font-size:16px;line-height:1.65;color:rgba(38,38,38,.72);margin:0 0 26px;}
+  .termos{border:1.5px solid rgba(3,127,140,.18);border-radius:18px;background:#fffaef;padding:26px 26px 10px;max-height:460px;overflow:auto;}
+  .termos h2{font-weight:500;font-size:1.05rem;color:#024059;margin:0 0 14px;}
+  .termos p{font-size:14.5px;line-height:1.65;margin:0 0 14px;color:#262626;}
+  .termos p strong{color:#024059;}
+  .section{margin-top:30px;}
+  label.field-label{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;color:#024059;text-transform:uppercase;margin:0 0 8px;}
+  input[type=text]{width:100%;font-family:'Poppins',sans-serif;font-size:16px;padding:14px 18px;border-radius:14px;border:1.5px solid rgba(3,127,140,.22);background:#fffaef;color:#024059;}
+  input[type=text]:focus{outline:none;border-color:#037f8c;background:#fff;}
+  .consent{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.55;margin-top:20px;cursor:pointer;}
+  .consent input{margin-top:4px;width:18px;height:18px;accent-color:#037f8c;flex:none;}
+  .actions{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:28px;flex-wrap:wrap;}
+  .btn{font-family:inherit;font-size:15px;font-weight:600;border-radius:999px;padding:14px 30px;cursor:pointer;border:none;transition:background .2s;}
+  .btn-sim{background:#037f8c;color:#fff;}
+  .btn-sim:hover{background:#024059;}
+  .btn-sim:disabled{background:rgba(3,127,140,.35);cursor:not-allowed;}
+  .btn-nao{background:none;color:rgba(38,38,38,.72);border:1.5px solid rgba(3,127,140,.22);}
+  .btn-nao:hover{color:#024059;border-color:#037f8c;}
+  .btn-nao:disabled{opacity:.5;cursor:not-allowed;}
+  .error-msg{display:none;background:#fdeeee;border:1px solid #f3c9c9;color:#a33;padding:14px 18px;border-radius:14px;font-size:14px;margin-top:18px;}
+  .error-msg.show{display:block;}
+  .msg{text-align:center;}
+  .msg h2{font-weight:400;font-size:1.45rem;color:#024059;margin:0 0 12px;}
+  .msg p{font-size:16px;line-height:1.6;color:rgba(38,38,38,.72);margin:0 0 10px;}
+  .icon-ok{width:56px;height:56px;border-radius:50%;background:#f2f2f2;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;color:#037f8c;}
+  .registo{text-align:left;background:#fffaef;border:1.5px solid rgba(3,127,140,.18);border-radius:16px;padding:18px 22px;margin:22px 0 8px;font-size:14px;line-height:1.7;}
+  .registo .cod{word-break:break-all;color:rgba(38,38,38,.6);font-size:12.5px;}
+  .hidden{display:none;}
+  .print-only{display:none;}
+  @media (max-width:560px){ .card{padding:30px 20px;} .termos{padding:20px 18px 6px;} .actions{flex-direction:column-reverse;align-items:stretch;} }
+  @media print{
+    body{background:#fff;} .top,.no-print{display:none !important;}
+    .card{border:none;box-shadow:none;padding:0;}
+    .termos{max-height:none;overflow:visible;border:none;padding:0;}
+    .print-only{display:block;}
+  }
+</style>
+</head>
+<body>
+
+<div class="top"><a href="/"><img src="assets/tuna-logo-petroleo.png" alt="Tuna"></a></div>
+
+<div class="shell">
+  <div class="card">
+
+    <div id="aCarregar" class="msg"><p>A carregar os termos…</p></div>
+
+    <div id="vistaInvalido" class="msg hidden">
+      <h2>Este link não é válido.</h2>
+      <p>Confirma que abriste o link completo que recebeste por e-mail. Se continuar a não funcionar, escreve-nos para <a href="mailto:geral@tunamarketing.pt">geral@tunamarketing.pt</a>.</p>
+    </div>
+
+    <div id="vistaJa" class="msg hidden">
+      <h2>Já recebemos a tua resposta.</h2>
+      <p id="jaTexto"></p>
+      <p>Se precisares de alguma coisa, escreve-nos para <a href="mailto:geral@tunamarketing.pt">geral@tunamarketing.pt</a>.</p>
+    </div>
+
+    <div id="vistaTermos" class="hidden">
+      <div class="no-print">
+        <div class="eyebrow">Rede de parceiros Tuna</div>
+        <h1 id="saudacao">Falta só um passo.</h1>
+        <p class="lead">Lê os termos com calma. Se concordares, escreve o teu nome completo, marca a caixa e carrega em "Concordo". Recebes depois por e-mail uma cópia com o registo da tua resposta.</p>
+      </div>
+
+      <div class="termos" id="termosBox">
+        <h2 id="termosTitulo"></h2>
+        <div id="termosTexto"></div>
+      </div>
+
+      <div class="no-print" id="formResposta">
+        <div class="section">
+          <label class="field-label" for="nome">Nome completo</label>
+          <input type="text" id="nome" maxlength="200" autocomplete="name">
+        </div>
+        <label class="consent"><input type="checkbox" id="concordo"> <span>Li estes termos e concordo com eles.</span></label>
+        <div class="error-msg" id="errorMsg"></div>
+        <div class="actions">
+          <button type="button" class="btn btn-nao" id="btnNao">Não concordo</button>
+          <button type="button" class="btn btn-sim" id="btnSim">Concordo</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="vistaFeito" class="msg hidden">
+      <div class="no-print">
+        <div class="icon-ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h2 id="feitoTitulo"></h2>
+        <p id="feitoTexto"></p>
+      </div>
+      <div class="registo" id="registo"></div>
+      <div class="no-print" style="margin-top:18px;">
+        <button type="button" class="btn btn-nao" onclick="window.print()">Guardar uma cópia (imprimir ou PDF)</button>
+      </div>
+      <div class="print-only" id="copiaTermos" style="text-align:left;margin-top:24px;"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const SB_URL = 'https://agukpoebchkipzaillls.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFndWtwb2ViY2hraXB6YWlsbGxzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU3Njg1OTYsImV4cCI6MjEwMTM0NDU5Nn0.vbI8LQ2tly4KjmSpw7OpPF3iGKkwB4NNi79X1FspHnE';
+
+const $ = id => document.getElementById(id);
+const token = new URLSearchParams(location.search).get('t') || '';
+let termos = null;
+
+function mostrar(id) {
+  ['aCarregar','vistaInvalido','vistaJa','vistaTermos','vistaFeito'].forEach(v => $(v).classList.toggle('hidden', v !== id));
+  window.scrollTo({top:0});
+}
+
+async function rpc(nome, corpo) {
+  const res = await fetch(`${SB_URL}/rest/v1/rpc/${nome}`, {
+    method: 'POST',
+    headers: { 'apikey': SB_KEY, 'Authorization': `Bearer ${SB_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(corpo)
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+
+// Mostra o texto com cada ponto em parágrafo e o título do ponto a negrito.
+function desenharTermos(destino, texto) {
+  destino.innerHTML = '';
+  texto.split(/\n\s*\n/).forEach((bloco, i) => {
+    bloco = bloco.trim();
+    if (!bloco || (i === 0 && bloco.startsWith('Termos da Rede'))) return;
+    const p = document.createElement('p');
+    const m = bloco.match(/^(\d+\.\s[^.]+\.)\s([\s\S]*)$/);
+    if (m) { const s = document.createElement('strong'); s.textContent = m[1] + ' '; p.appendChild(s); p.appendChild(document.createTextNode(m[2])); }
+    else p.textContent = bloco;
+    destino.appendChild(p);
+  });
+}
+
+function dataLisboa(iso) {
+  return new Date(iso).toLocaleString('pt-PT', { timeZone:'Europe/Lisbon', day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit' }) + ' (hora de Lisboa)';
+}
+
+async function iniciar() {
+  if (!/^[0-9a-f-]{36}$/i.test(token)) return mostrar('vistaInvalido');
+  try {
+    const r = await rpc('termos_obter', { p_token: token });
+    if (r.erro) return mostrar('vistaInvalido');
+    if (r.estado === 'aceite' || r.estado === 'recusado') {
+      $('jaTexto').textContent = r.estado === 'aceite' ? 'Aceitaste os termos da rede de parceiros. Obrigada!' : 'Registámos que não concordaste com os termos.';
+      return mostrar('vistaJa');
+    }
+    termos = r;
+    if (r.primeiro_nome) $('saudacao').textContent = `Olá, ${r.primeiro_nome}! Falta só um passo.`;
+    $('termosTitulo').textContent = r.titulo;
+    desenharTermos($('termosTexto'), r.texto);
+    mostrar('vistaTermos');
+  } catch (e) {
+    $('aCarregar').innerHTML = '<p>Não foi possível carregar os termos. Tenta de novo daqui a pouco ou escreve-nos para <a href="mailto:geral@tunamarketing.pt">geral@tunamarketing.pt</a>.</p>';
+  }
+}
+
+function erro(msg) { $('errorMsg').textContent = msg; $('errorMsg').classList.add('show'); }
+
+async function responder(decisao) {
+  $('errorMsg').classList.remove('show');
+  const nome = $('nome').value.trim();
+  if (nome.length < 3 || !nome.includes(' ')) return erro('Escreve o teu nome completo (nome e apelido).');
+  if (decisao === 'aceite' && !$('concordo').checked) return erro('Para concordares, marca a caixa "Li estes termos e concordo com eles".');
+  if (decisao === 'recusado' && !confirm('Confirmas que não concordas com os termos? Sem o teu acordo, não podemos incluir-te na rede de parceiros.')) return;
+
+  $('btnSim').disabled = $('btnNao').disabled = true;
+  try {
+    const r = await rpc('termos_responder', { p_token: token, p_versao: termos.versao, p_decisao: decisao, p_nome: nome });
+    if (r.erro === 'ja_respondido') { $('jaTexto').textContent = 'Este link já tinha sido usado.'; return mostrar('vistaJa'); }
+    if (r.erro) throw new Error(r.erro);
+
+    $('feitoTitulo').textContent = decisao === 'aceite' ? 'Já fazes parte da rede de parceiros da Tuna!' : 'Registámos a tua resposta.';
+    $('feitoTexto').textContent = decisao === 'aceite'
+      ? 'Obrigada! Vais receber por e-mail uma cópia dos termos com este registo. Quando surgir um projeto na tua área, falamos.'
+      : 'Obrigada por nos dizeres. Se mudares de ideias, escreve-nos para geral@tunamarketing.pt.';
+    const reg = $('registo'); reg.innerHTML = '';
+    [['Resposta', decisao === 'aceite' ? 'Concordo' : 'Não concordo'], ['Nome indicado', nome], ['Data e hora', dataLisboa(r.data)], ['Termos', termos.titulo]]
+      .forEach(([k,v]) => { const d = document.createElement('div'); const b = document.createElement('strong'); b.textContent = k + ': '; d.appendChild(b); d.appendChild(document.createTextNode(v)); reg.appendChild(d); });
+    const cod = document.createElement('div'); cod.className = 'cod'; cod.textContent = 'Código de verificação do texto: ' + r.hash; reg.appendChild(cod);
+    const copia = $('copiaTermos'); copia.innerHTML = '';
+    const h = document.createElement('h3'); h.textContent = termos.titulo; copia.appendChild(h);
+    const t = document.createElement('div'); desenharTermos(t, termos.texto); copia.appendChild(t);
+    mostrar('vistaFeito');
+  } catch (e) {
+    erro('Não foi possível registar a resposta. Tenta outra vez ou escreve-nos para geral@tunamarketing.pt.');
+    $('btnSim').disabled = $('btnNao').disabled = false;
+  }
+}
+
+$('btnSim').addEventListener('click', () => responder('aceite'));
+$('btnNao').addEventListener('click', () => responder('recusado'));
+iniciar();
+</script>
+</body>
+</html>
