@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trabalha com a Tuna | Rede de parceiros</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="description" content="Profissionais de design, vídeo, sites, social media e outras áreas: inscreve-te na rede de parceiros da Tuna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Poppins',sans-serif;color:#262626;background:#fffaef;min-height:100vh;}
+  a{color:#037f8c;}
+  img{display:block;}
+
+  .top{display:flex;justify-content:center;padding:28px 22px 0;}
+  .top img{height:30px;width:auto;}
+
+  .shell{max-width:680px;margin:0 auto;padding:36px 22px 80px;}
+
+  .card{background:#fff;border:1px solid rgba(3,127,140,.14);border-radius:26px;padding:44px 38px;box-shadow:0 26px 60px -34px rgba(3,127,140,.35);}
+
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#037f8c;margin-bottom:14px;}
+  h1{font-weight:300;font-size:clamp(1.8rem,4vw,2.4rem);line-height:1.15;letter-spacing:-.01em;margin:0 0 16px;color:#024059;}
+  .lead{font-size:17px;line-height:1.65;color:rgba(38,38,38,.72);margin:0 0 8px;}
+  .meta{font-size:14px;color:rgba(38,38,38,.6);margin:0 0 8px;}
+
+  .section{margin-top:38px;padding-top:30px;border-top:1px solid rgba(3,127,140,.14);}
+  .section h2{font-weight:400;font-size:1.35rem;line-height:1.3;margin:0 0 6px;color:#024059;}
+  .section .sub{font-size:14px;color:rgba(38,38,38,.6);margin:0 0 24px;}
+
+  label.field-label{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;color:#024059;text-transform:uppercase;margin:0 0 8px;}
+  label.field-label .opt{font-weight:400;text-transform:none;letter-spacing:0;color:rgba(38,38,38,.5);}
+  input[type=text],input[type=email],input[type=tel],input[type=url],textarea{width:100%;font-family:'Poppins',sans-serif;font-size:16px;padding:14px 18px;border-radius:14px;border:1.5px solid rgba(3,127,140,.22);background:#fffaef;color:#024059;transition:border-color .2s,background .2s;}
+  textarea{min-height:120px;resize:vertical;line-height:1.5;}
+  input:focus,textarea:focus{outline:none;border-color:#037f8c;background:#fff;}
+  .field{margin-bottom:22px;}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;}
+  .hint{font-size:13px;color:rgba(38,38,38,.6);margin-top:8px;}
+
+  .choices{display:flex;flex-direction:column;gap:10px;}
+  .choices.grid{display:grid;grid-template-columns:1fr 1fr;}
+  .choice{display:block;position:relative;}
+  .choice input{position:absolute;opacity:0;pointer-events:none;}
+  .choice .box{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:14px;border:1.5px solid rgba(3,127,140,.2);background:#fffaef;cursor:pointer;transition:border-color .2s,background .2s;font-size:15px;color:#262626;height:100%;}
+  .choice .dot{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(3,127,140,.4);display:flex;align-items:center;justify-content:center;}
+  .choice input[type=checkbox] + .box .dot{border-radius:5px;}
+  .choice .dot::after{content:'';width:9px;height:9px;border-radius:50%;background:#037f8c;opacity:0;transform:scale(.5);transition:opacity .15s,transform .15s;}
+  .choice input[type=checkbox] + .box .dot::after{border-radius:2px;}
+  .choice input:checked + .box{border-color:#037f8c;background:#f2f2f2;}
+  .choice input:checked + .box .dot::after{opacity:1;transform:scale(1);}
+  .choice input:focus-visible + .box{outline:2px solid #037f8c;outline-offset:2px;}
+  .choice .box:hover{border-color:#037f8c;}
+
+  .consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.55;color:rgba(38,38,38,.8);cursor:pointer;}
+  .consent input{margin-top:4px;width:18px;height:18px;accent-color:#037f8c;flex:none;}
+
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+
+  .actions{display:flex;justify-content:flex-end;margin-top:32px;}
+  .btn-next{background:#037f8c;color:#fff;padding:15px 34px;border-radius:999px;font-size:15px;font-weight:600;border:none;cursor:pointer;font-family:inherit;transition:background .2s,transform .2s;}
+  .btn-next:hover{background:#024059;transform:translateY(-1px);}
+  .btn-next:disabled{background:rgba(3,127,140,.35);cursor:not-allowed;transform:none;}
+
+  .error-msg{display:none;background:#fdeeee;border:1px solid #f3c9c9;color:#a33;padding:14px 18px;border-radius:14px;font-size:14px;margin-top:18px;}
+  .error-msg.show{display:block;}
+  .error-msg a{color:#a33;}
+
+  .done{display:none;text-align:center;}
+  .done.show{display:block;animation:fadeUp .4s ease both;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  .icon-ok{width:56px;height:56px;border-radius:50%;background:#f2f2f2;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;color:#037f8c;}
+  .done h2{font-weight:400;font-size:1.5rem;color:#024059;margin:0 0 12px;}
+  .done p{font-size:16px;line-height:1.6;color:rgba(38,38,38,.72);margin:0;}
+
+  @media (max-width:560px){
+    .card{padding:32px 22px;}
+    .row,.choices.grid{grid-template-columns:1fr;}
+    .btn-next{width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a href="/"><img src="assets/tuna-logo-petroleo.png" alt="Tuna"></a>
+</div>
+
+<div class="shell">
+  <div class="card">
+
+    <form id="parcForm" novalidate>
+      <div class="eyebrow">Trabalha com a Tuna</div>
+      <h1>Queres fazer parte da rede de parceiros da Tuna?</h1>
+      <p class="lead">Trabalhamos com profissionais independentes de design, vídeo, sites, social media e outras áreas. Deixa aqui os teus dados e o teu portfólio. Sempre que surgir um projeto à tua medida, entramos em contacto.</p>
+      <p class="meta">Leva cerca de 3 minutos.</p>
+
+      <div class="section">
+        <h2>Sobre ti</h2>
+        <p class="sub">Os campos sem a indicação "opcional" são obrigatórios.</p>
+
+        <div class="field">
+          <label class="field-label" for="nome">Nome</label>
+          <input type="text" id="nome" maxlength="200" autocomplete="name" required>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label class="field-label" for="email">E-mail</label>
+            <input type="email" id="email" maxlength="254" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label class="field-label" for="tel">Telemóvel / WhatsApp</label>
+            <input type="tel" id="tel" maxlength="30" autocomplete="tel" placeholder="+351 9xx xxx xxx" required>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="loc">Onde vives</label>
+          <input type="text" id="loc" maxlength="200" placeholder="Cidade e país" required>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>O teu trabalho</h2>
+        <p class="sub">Podes escolher mais do que uma área.</p>
+
+        <div class="field">
+          <span class="field-label">Áreas</span>
+          <div class="choices grid" id="areas">
+            <label class="choice"><input type="checkbox" name="areas" value="Design gráfico"><span class="box"><span class="dot"></span>Design gráfico</span></label>
+            <label class="choice"><input type="checkbox" name="areas" value="Social media"><span class="box"><span class="dot"></span>Social media</span></label>
+            <label class="choice"><input type="checkbox" name="areas" value="Copywriting"><span class="box"><span class="dot"></span>Copywriting</span></label>
+            <label class="choice"><input type="checkbox" name="areas" value="Tráfego pago"><span class="box"><span class="dot"></span>Tráfego pago</span></label>
+            <label class="choice"><input type="checkbox" name="areas" value="Vídeo e fotografia"><span class="box"><span class="dot"></span>Vídeo e fotografia</span></label>
+            <label class="choice"><input type="checkbox" name="areas" value="Sites e desenvolvimento"><span class="box"><span class="dot"></span>Sites e desenvolvimento</span></label>
+            <label class="choice"><input type="checkbox" name="areas" value="Criação de conteúdo / influência"><span class="box"><span class="dot"></span>Criação de conteúdo / influência</span></label>
+            <label class="choice"><input type="checkbox" name="areas" value="Outra" id="areaOutraCheck"><span class="box"><span class="dot"></span>Outra</span></label>
+          </div>
+          <input type="text" id="areaOutra" maxlength="200" placeholder="Qual?" style="display:none;margin-top:10px;">
+        </div>
+
+        <div class="field">
+          <span class="field-label">O que procuras</span>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="procura" value="parceria"><span class="box"><span class="dot"></span>Parcerias como freelancer</span></label>
+            <label class="choice"><input type="radio" name="procura" value="vaga"><span class="box"><span class="dot"></span>Uma vaga na equipa</span></label>
+            <label class="choice"><input type="radio" name="procura" value="ambas"><span class="box"><span class="dot"></span>As duas</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Experiência na área</span>
+          <div class="choices grid">
+            <label class="choice"><input type="radio" name="experiencia" value="a_comecar"><span class="box"><span class="dot"></span>A começar</span></label>
+            <label class="choice"><input type="radio" name="experiencia" value="ate_2"><span class="box"><span class="dot"></span>Até 2 anos</span></label>
+            <label class="choice"><input type="radio" name="experiencia" value="2_a_5"><span class="box"><span class="dot"></span>2 a 5 anos</span></label>
+            <label class="choice"><input type="radio" name="experiencia" value="mais_5"><span class="box"><span class="dot"></span>Mais de 5 anos</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="portfolio">Link do portfólio</label>
+          <input type="url" id="portfolio" maxlength="500" placeholder="Behance, Drive, site, Instagram de trabalho…" required>
+          <div class="hint">Se o portfólio estiver no Drive, confirma que o link está aberto a quem o tiver.</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Se quiseres, conta-nos mais</h2>
+        <p class="sub">Tudo nesta parte é opcional, mas ajuda-nos a perceber se combinamos.</p>
+
+        <div class="field">
+          <label class="field-label" for="redes">Instagram ou LinkedIn <span class="opt">(opcional)</span></label>
+          <input type="text" id="redes" maxlength="500" placeholder="@utilizador ou link do perfil">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label class="field-label" for="horas">Horas por semana <span class="opt">(opcional)</span></label>
+            <input type="text" id="horas" maxlength="50" placeholder="Ex.: 10 a 15 horas">
+          </div>
+          <div class="field">
+            <label class="field-label" for="valor">Valor de referência <span class="opt">(opcional)</span></label>
+            <input type="text" id="valor" maxlength="200" placeholder="Ex.: 20 €/hora ou por projeto">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="faturacao">Como passas fatura <span class="opt">(opcional)</span></label>
+          <input type="text" id="faturacao" maxlength="200" placeholder="Recibos verdes, MEI, empresa…">
+        </div>
+        <div class="field">
+          <span class="field-label">Aceitas trabalhar em white label? <span class="opt">(opcional)</span></span>
+          <p class="hint" style="margin:0 0 12px;">Quer dizer que o trabalho é entregue ao cliente com o nome da Tuna e não leva a tua assinatura.</p>
+          <div class="choices grid">
+            <label class="choice"><input type="radio" name="white_label" value="sim"><span class="box"><span class="dot"></span>Sim</span></label>
+            <label class="choice"><input type="radio" name="white_label" value="nao"><span class="box"><span class="dot"></span>Não</span></label>
+            <label class="choice"><input type="radio" name="white_label" value="depende"><span class="box"><span class="dot"></span>Depende do projeto</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="mensagem">Mensagem <span class="opt">(opcional)</span></label>
+          <textarea id="mensagem" maxlength="3000" placeholder="O que gostas mais de fazer, com que tipo de clientes já trabalhaste…"></textarea>
+        </div>
+      </div>
+
+      <div class="section">
+        <label class="consent">
+          <input type="checkbox" id="consentimento">
+          <span>Autorizo a Tuna a guardar estes dados durante 2 anos para me contactar sobre oportunidades de trabalho. Posso pedir para os apagar a qualquer momento através de <a href="mailto:geral@tunamarketing.pt">geral@tunamarketing.pt</a>. Mais informação na <a href="/politica-de-privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</span>
+        </label>
+      </div>
+
+      <div class="hp" aria-hidden="true">
+        <label for="website">Não preencher</label>
+        <input type="text" id="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="error-msg" id="errorMsg"></div>
+
+      <div class="actions">
+        <button type="submit" class="btn-next" id="submitBtn">Enviar inscrição</button>
+      </div>
+    </form>
+
+    <div class="done" id="done">
+      <div class="icon-ok">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h2>Recebemos a tua inscrição.</h2>
+      <p>Obrigada! Vamos ver o teu portfólio com calma. Quando surgir um projeto que combine contigo, falamos.</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// Grava diretamente na tabela "candidaturas" do CRM Tuna (Supabase).
+// A chave anon é pública: o RLS só deixa este formulário INSERIR candidaturas novas,
+// nunca ler, alterar ou apagar.
+const SB_URL = 'https://agukpoebchkipzaillls.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFndWtwb2ViY2hraXB6YWlsbGxzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU3Njg1OTYsImV4cCI6MjEwMTM0NDU5Nn0.vbI8LQ2tly4KjmSpw7OpPF3iGKkwB4NNi79X1FspHnE';
+
+const form = document.getElementById('parcForm');
+const errorMsg = document.getElementById('errorMsg');
+const submitBtn = document.getElementById('submitBtn');
+const areaOutraCheck = document.getElementById('areaOutraCheck');
+const areaOutra = document.getElementById('areaOutra');
+
+areaOutraCheck.addEventListener('change', () => {
+  areaOutra.style.display = areaOutraCheck.checked ? 'block' : 'none';
+  if (areaOutraCheck.checked) areaOutra.focus();
+});
+
+const val = id => document.getElementById(id).value.trim();
+const radio = name => (form.querySelector(`input[name="${name}"]:checked`) || {}).value || null;
+
+function erro(msg, focusEl) {
+  errorMsg.innerHTML = msg;
+  errorMsg.classList.add('show');
+  if (focusEl) focusEl.focus();
+  errorMsg.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function linkNormalizado(v) {
+  if (!v) return v;
+  return /^https?:\/\//i.test(v) ? v : 'https://' + v;
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  errorMsg.classList.remove('show');
+
+  const areas = Array.from(form.querySelectorAll('input[name="areas"]:checked')).map(i => i.value);
+  const dados = {
+    nome: val('nome'),
+    email: val('email'),
+    tel: val('tel'),
+    loc: val('loc'),
+    areas,
+    area_outra: areaOutraCheck.checked ? (val('areaOutra') || null) : null,
+    procura: radio('procura'),
+    experiencia: radio('experiencia'),
+    portfolio: linkNormalizado(val('portfolio')),
+    redes: val('redes') || null,
+    horas_semana: val('horas') || null,
+    valor_ref: val('valor') || null,
+    faturacao: val('faturacao') || null,
+    white_label: radio('white_label'),
+    mensagem: val('mensagem') || null,
+    consentimento: document.getElementById('consentimento').checked
+  };
+
+  if (!dados.nome) return erro('Falta o teu nome.', document.getElementById('nome'));
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dados.email)) return erro('Confirma o teu e-mail.', document.getElementById('email'));
+  if (dados.tel.replace(/\D/g,'').length < 6) return erro('Confirma o teu telemóvel.', document.getElementById('tel'));
+  if (!dados.loc) return erro('Diz-nos onde vives (cidade e país).', document.getElementById('loc'));
+  if (!areas.length) return erro('Escolhe pelo menos uma área.');
+  if (!dados.procura) return erro('Escolhe o que procuras.');
+  if (!dados.experiencia) return erro('Escolhe a tua experiência na área.');
+  if (!dados.portfolio || dados.portfolio.length < 12) return erro('Falta o link do teu portfólio.', document.getElementById('portfolio'));
+  if (!dados.consentimento) return erro('Para guardarmos a inscrição, precisamos da tua autorização no fim do formulário.', document.getElementById('consentimento'));
+
+  // Campo-armadilha para robôs: se vier preenchido, finge que correu bem e não grava.
+  if (val('website')) { mostrarFim(); return; }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'A enviar…';
+  try {
+    const res = await fetch(`${SB_URL}/rest/v1/candidaturas`, {
+      method: 'POST',
+      headers: {
+        'apikey': SB_KEY,
+        'Authorization': `Bearer ${SB_KEY}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify(dados)
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    mostrarFim();
+  } catch (err) {
+    erro('Não foi possível enviar. Tenta novamente ou escreve-nos para <a href="mailto:geral@tunamarketing.pt">geral@tunamarketing.pt</a>.');
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Enviar inscrição';
+  }
+});
+
+function mostrarFim() {
+  form.style.display = 'none';
+  document.getElementById('done').classList.add('show');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+<script src="/assets/consent.js"></script>
+</body>
+</html>
